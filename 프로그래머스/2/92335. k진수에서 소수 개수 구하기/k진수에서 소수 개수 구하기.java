@@ -3,48 +3,48 @@ import java.util.*;
 class Solution {
     public int solution(int n, int k) {
         int answer = 0;
-                
-        String num = Integer.toString(n, k);
         
-        Deque<String> q = new LinkedList<>();
+        String num = Integer.toString(n,k);
+        System.out.println(num);
         
+        Queue<String> q = new LinkedList<>();
         for(int i = 0;i<num.length();i++) {
-            q.add(String.valueOf(num.charAt(i)));
+            char c = num.charAt(i);
+            q.add(Character.toString(c));
         }
+        
+        ArrayList<String> list = new ArrayList<>();
+        
         String temp = "";
-        
-        Queue<String> opp = new LinkedList<>();
-                
         while(!q.isEmpty()) {
-            
-            String cur = q.poll();
-            if(cur.equals("0")) {
-                opp.add(temp);
-                temp = "";
+            String str = q.poll();
+            if(str.equals("0")) {
+                if(temp.equals("")) continue;
+                list.add(temp);
+                temp ="";
             } else {
-                temp += cur;
+                temp+=str;
             }
-            if(q.isEmpty()) opp.add(temp);
         }
+        if(!temp.equals("")) list.add(temp);
         
-        for(String arr : opp) {
-            if(arr.isEmpty()) continue;
-            Long a = Long.parseLong(arr);
+        for(int i = 0;i<list.size();i++) {
+            Long a = Long.parseLong(list.get(i));
             if(isPrime(a)) answer++;
         }
         
-    
         
         return answer;
     }
     
-    public boolean isPrime(Long n) {
-        if (n <= 1) return false;
-        if (n <= 3) return true;
-        if (n % 2 == 0) return false;
-        for (long i = 3; i * i <= n; i += 2) {
-            if (n % i == 0) return false;
+    public static boolean isPrime(Long n ) {
+        if(n<2) return false;
+        if(n==2||n==3) return true;
+        if(n%2 == 0 || n%3==0) return false;
+        for(long i = 5;i*i<=n;i+=6) {
+            if(n%i== 0||n%(i+2)==0) return false;
         }
+        
         return true;
     }
 }
