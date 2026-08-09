@@ -39,10 +39,13 @@ class Solution {
     
     public static boolean isPrime(Long n ) {
         if(n<2) return false;
+        //2,3은 소수
         if(n==2||n==3) return true;
+        //2,3으로 나눠지면 소수아님
         if(n%2 == 0 || n%3==0) return false;
-        for(long i = 5;i*i<=n;i+=6) {
-            if(n%i== 0||n%(i+2)==0) return false;
+        //소수의 후보는 2,3으로 나눠지지 않는 6i-1, 6i+1뿐이다
+        for(long i = 5; i * i <= n ; i=i+6) {
+            if(n%i == 0 || n % (i+2) == 0) return false;
         }
         
         return true;
