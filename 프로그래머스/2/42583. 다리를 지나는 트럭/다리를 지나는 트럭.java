@@ -3,54 +3,64 @@ import java.util.Queue;
 import java.util.LinkedList;
 
 class Solution {
-    
-    
-    
     public int solution(int bridge_length, int weight, int[] truck_weights) {
         int answer = 0;
         
-        Stack<Integer> passed_truck = new Stack<>();
+        Stack<Integer> passed = new Stack<>();
         Queue<Integer> driving = new LinkedList<>();
         Queue<Integer> waiting = new LinkedList<>();
         Queue<Integer> timer = new LinkedList<>();
+        
         for(int i : truck_weights) {
-            waiting.add(i); 
+            waiting.add(i);
         }
         int sum = 0;
-        while(!(waiting.isEmpty() && driving.isEmpty())) {
+        
+        while(!driving.isEmpty() || !waiting.isEmpty()) {
             answer++;
-            sum = 0;
+           // if(answer >15) break;
             
             
-            if(!(timer.isEmpty())) {
-                if(answer == timer.peek())  {
+            
+            while(true) {
+                if(!timer.isEmpty() && timer.peek() == answer) {
                     timer.poll();
-                    passed_truck.push(driving.poll());
+                    passed.add(driving.poll());
+                } else {
+                    break;
                 }
             }
             
-            for(int i : driving) {
-                sum += i;
+            
+           
+            
+            //waiting이 비었을때
+            
+            
+            //driving, waiting 있을때 더 들어갈수있는지
+            if(!driving.isEmpty() && !waiting.isEmpty()) {
+                sum = 0;
+                for(int i : driving) {
+                    sum+= i;
+                }
+                if(sum + waiting.peek() <=weight) {
+                    driving.add(waiting.poll());
+                    timer.add(answer+bridge_length);
+                }
             }
             
-            
-            if(driving.size()==0&& !waiting.isEmpty()) {
-                 driving.add(waiting.poll());
-                timer.add(answer + bridge_length);
-            } else if(waiting.size() == 0) {
-                
-            } else if(sum + waiting.peek() <= weight) {
+            // driving이 비었을때
+            if(driving.isEmpty() && !waiting.isEmpty()) {
                 driving.add(waiting.poll());
-                timer.add(answer + bridge_length);
-             }
+                timer.add(answer+bridge_length);
+            }
             
+            //System.out.print(passed+" "+driving+" "+waiting+"       "+timer);
+            //System.out.println();
         }
+        
+        
         
         return answer;
     }
-    
-       
-    
-    
-    
 }
