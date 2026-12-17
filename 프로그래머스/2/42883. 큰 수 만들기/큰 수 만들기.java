@@ -5,26 +5,37 @@ class Solution {
         String answer = "";
         
         Stack<Character> stack = new Stack<>();
+        int cnt = 0;
         
         for(int i = 0;i<number.length();i++) {
-            char current = number.charAt(i);
+            //System.out.println(stack);
             
-            while(!stack.isEmpty() && stack.peek()<current&& k>0) {
+            if(cnt == k) break;
+            
+            while(!stack.isEmpty() && stack.peek() < number.charAt(i)) {
+                if(cnt == k) break;
                 stack.pop();
-                k--;
-            } 
+                cnt++;
+            }
+            stack.push(number.charAt(i));
             
-            stack.push(current);
         }
-        
-        while(k>0) {
+        while(cnt<k) {
             stack.pop();
-            k--;
+            cnt++;
         }
+        int goal = number.length() - cnt - stack.size();
+        //System.out.println(goal);
+       
+        for(int i = number.length()-goal; i<number.length(); i++) {
+            stack.push(number.charAt(i));
+        }
+        //System.out.println(stack);
+
+            
         
         StringBuilder sb = new StringBuilder();
-        
-        for(int i = 0;i<stack.size();i++) {
+        for(int i =0; i<stack.size(); i++) {
             sb.append(stack.get(i));
         }
         answer = sb.toString();
